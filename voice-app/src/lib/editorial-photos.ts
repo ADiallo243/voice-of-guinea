@@ -10,6 +10,14 @@ export type LicensedEditorialPhoto = {
 // Every image was checked against its source page and visual subject.
 // Archive/illustration wording prevents an older photo from being read as the reported event.
 const photos: Record<string, LicensedEditorialPhoto> = {
+  "ginola-lele-mawara-band": {
+    path: "/images/editorial-licensed/ginola-lele-mawara-band-archives-festival-nuits-dafrique.jpg",
+    alt: "Ginola Lélé au micro, lors d’une prestation avec Mawara Band (photo fournie par le Festival Nuits d’Afrique)",
+    credit: "Festival International Nuits d’Afrique · photo fournie avec autorisation d’utilisation",
+    source: "https://www.festivalnuitsdafrique.com/concerts/ginola-lele-mawara-band/",
+    license: "Utilisation autorisée par le titulaire, selon confirmation de la rédaction",
+    title: "Ginola Lélé et Mawara Band",
+  },
   "see-france-2026-montpellier-diaspora-guineenne": {
     path: "/images/editorial-licensed/maison-relations-internationales-montpellier-2021.jpg",
     alt: "Maison des relations internationales Nelson-Mandela à Montpellier photographiée en 2021 (archive, avant SEE France 2026)",
@@ -389,7 +397,9 @@ const photos: Record<string, LicensedEditorialPhoto> = {
 };
 
 const photoKeyBySlug: Record<string, string> = {
+  "ginola-lele-benkadi-quebec": "ginola-lele-mawara-band",
   "see-france-2026-montpellier-diaspora-guineenne": "see-france-2026-montpellier-diaspora-guineenne",
+  "simandou-sommet-2026-guilab-medusa-via-africa-connectivite": "simandou-mining-summit-2026-bilan-conferences-conakry-entreprises-locales",
   "djelykaba-bintou-canada-avril-2027-annonce": "djelykaba-bintou-archive-2023",
   "fonasem-2026-sous-traitance-pme-mines-conakry": "bauxite",
   "simandou-mining-summit-2026-bilan-conferences-conakry-entreprises-locales": "simandou-mining-summit-2026-bilan-conferences-conakry-entreprises-locales",

@@ -18,7 +18,7 @@ export default async function Home() {
     getPublishedArticles(),
     getSuggestedArticles(6),
   ]);
-  const lead = articles.find((article) => article.featured) || articles[0];
+  const lead = articles[0];
   const latest = articles.filter((article) => article.slug !== lead?.slug);
   const trending = [
     ...popular.filter((article) => article.slug !== lead?.slug),
@@ -29,6 +29,8 @@ export default async function Home() {
         list.findIndex((item) => item.slug === article.slug) === index,
     )
     .slice(0, 4);
+  const trendingSlugs = new Set(trending.map((article) => article.slug));
+  const latestForFeed = latest.filter((article) => !trendingSlugs.has(article.slug));
 
   return (
     <>
@@ -75,9 +77,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="card-grid">
-            {latest.slice(0, 3).map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
+            {latestForFeed.slice(0, 3).map((article) => <ArticleCard key={article.slug} article={article} />)}
           </div>
         </div>
       </section>
