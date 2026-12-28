@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
-import { getPublicArticle } from "@/lib/content";
+import { getPublishedArticles } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET(
   _request: Request,
@@ -10,7 +11,12 @@ export async function GET(
 ) {
   const { slug } = await params;
   const isHome = slug === "home";
-  const article = isHome ? undefined : await getPublicArticle(slug);
+  // This route is also used by article pages and Next's image optimizer.
+  // Resolve its slug from the same published list used on the homepage so the
+  // generated image remains available for CMS articles after deployment.
+  const article = isHome
+    ? undefined
+    : (await getPublishedArticles()).find((item) => item.slug === slug);
   if (!isHome && !article) return new Response("Not found", { status: 404 });
 
   const title = article?.title ?? "La Guinée en images et en voix";
