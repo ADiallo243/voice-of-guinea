@@ -143,7 +143,11 @@ export function mapArticle(row: ArticleRow): PublicArticle {
     )
       ? seoDescription
       : undefined;
-  const licensedPhoto = row.use_cms_image
+  // Both OMVS stories initially used the same stock photo. Respect any subsequent CMS replacement.
+  const sharedOmvsImage =
+    row.slug === "omvs-xxe-conference-conakry-21-decembre-2026" &&
+    heroImage === "/images/editorial-licensed/water-nature.webp";
+  const licensedPhoto = row.use_cms_image && !sharedOmvsImage
     ? undefined
     : getLicensedEditorialPhoto(row.slug);
   // Legacy stock images often depict unrelated countries or events. A story-specific

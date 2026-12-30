@@ -32,6 +32,12 @@ export default async function Home() {
   const trendingSlugs = new Set(trending.map((article) => article.slug));
   const latestForFeed = latest.filter((article) => !trendingSlugs.has(article.slug));
 
+  const feed = latestForFeed.slice(0, 3);
+  const displayed = new Set([lead, ...trending, ...feed].map((article) => article?.slug));
+  const talent = articles.find(
+    (article) => article.category === "Divertissement" && !displayed.has(article.slug),
+  );
+
   return (
     <>
       <section className="shell hero-section">
@@ -77,7 +83,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="card-grid">
-            {latestForFeed.slice(0, 3).map((article) => <ArticleCard key={article.slug} article={article} />)}
+            {feed.map((article) => <ArticleCard key={article.slug} article={article} />)}
           </div>
         </div>
       </section>
@@ -93,25 +99,20 @@ export default async function Home() {
         </p>
       </section>
 
-      <section className="shell section-space">
-        <div className="section-title-row">
-          <div>
-            <span className="section-kicker">Culture vivante</span>
-            <h2>Talents & voix</h2>
+      {talent && (
+        <section className="shell section-space">
+          <div className="section-title-row">
+            <div>
+              <span className="section-kicker">Culture vivante</span>
+              <h2>Talents & voix</h2>
+            </div>
+            <Link href="/divertissement" className="text-link">
+              Découvrir les talents →
+            </Link>
           </div>
-          <Link href="/divertissement" className="text-link">
-            Découvrir les talents →
-          </Link>
-        </div>
-        {articles.find((article) => article.category === "Divertissement") && (
-          <ArticleCard
-            article={articles.find(
-              (article) => article.category === "Divertissement",
-            )!}
-            large
-          />
-        )}
-      </section>
+          <ArticleCard article={talent} large />
+        </section>
+      )}
 
       {articles.some((article) => article.category === "Diaspora") && (
         <section className="shell section-space">
